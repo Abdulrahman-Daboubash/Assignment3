@@ -16,8 +16,8 @@ namespace Assignment3.Classes
             {
                 if (dic.ContainsKey(item))
                 {
-                    dic[item]++;    
-                }else
+                    dic[item]++;
+                } else
                 {
                     dic.Add(item, 1);
                 }
@@ -28,7 +28,14 @@ namespace Assignment3.Classes
         {
             foreach (var item in dic)
             {
-                Console.WriteLine($"{item.Key} : {item.Value}");
+                if (item.Key == ' ')
+                {
+                    dic.Remove(item.Key);
+                }
+                else
+                {
+                    Console.WriteLine($"{item.Key} : {item.Value}");
+                }
             }
         }
         public void clearDic()
